@@ -32,7 +32,7 @@ function slotsOf(m: MergedStep, i: number): Slot[] {
   return out;
 }
 
-function bind(a: Analysis, included: number[]) {
+export function bind(a: Analysis, included: number[]) {
   const slots = included.flatMap((i) => slotsOf(a.steps[i], i));
   const groups: { slots: Slot[]; vec: (string | null)[] }[] = [];
   for (const s of slots) {
@@ -74,7 +74,7 @@ function bind(a: Analysis, included: number[]) {
 }
 
 /** A path through the page layout, which can silently point at the wrong thing after a redesign. */
-const positional = (l: Locator) => l.by === 'css' && (l.value.includes(' > ') || l.value.includes(':nth-of-type'));
+export const positional = (l: Locator) => l.by === 'css' && (l.value.includes(' > ') || l.value.includes(':nth-of-type'));
 const onlyPositional = (t?: Target) => !!t && !t.text && t.locators.every(positional);
 
 function candidates(ls: Locator[]): string {

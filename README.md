@@ -1,70 +1,56 @@
 # Workflow Recorder
 
-A Chrome extension that watches someone do a repetitive browser task, and a report that shows how the task is really done, what it costs, and a first draft of a bot that could do it.
+A Chrome extension that notices what you do over and over, then does it for you. [workflow-recorder.vercel.app](https://workflow-recorder.vercel.app)
 
-Teams that automate office work usually start by sitting with the person who does it, taking notes and timing them. This records that directly.
+There is nothing to record or set up. When you do the same thing three times, on any website, a card offers to take it over. After that it is one click, or every day at a time you choose.
 
-## What you get
+- **It asks for what changes.** Values that differ each time become a short form. Values that are always the same are filled in.
+- **It asks before saving.** Steps that look like saving, sending or paying wait for a yes. The page itself cannot press that button.
+- **It hands over.** If something is missing or a page has changed, it stops, lets you do that step, and carries on.
 
-- **Steps and timings** compared across several recordings, including where items were done differently.
-- **Repeated entry**: values copied or retyped from one place to another.
-- **Cost** per month and return, from the measured time and numbers you enter.
-- **A Playwright bot** that runs the task for each row of a spreadsheet and waits for a yes before any step that saves or sends.
-
-There is no AI model and no database. The analysis is ordinary code that runs in your browser, and recordings are never uploaded.
+There is no AI model, account or database. Everything runs in the browser.
 
 ## Install
 
-1. Download the extension from [workflow-recorder.vercel.app](https://workflow-recorder.vercel.app) and unzip it.
-2. In Chrome, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and pick the unzipped folder.
+1. Download it from [the site](https://workflow-recorder.vercel.app) and open the zip so it becomes a folder.
+2. Go to `chrome://extensions` and turn on Developer mode.
+3. Drag the folder onto that page.
 
-### Run it from source
+## How it works
 
-```bash
-npm install
-npm run build:ext    # extension in extension/dist
-npm run dev          # report at http://localhost:3210
-```
+| Part | What it does |
+| --- | --- |
+| `extension/src/content.ts` | Describes clicks, typing, copying and choices in terms that survive a page reload |
+| `core/steps.ts` | Turns raw events into the steps a person would describe, and marks the ones that save |
+| `core/detect.ts` | Finds repeats in the stream, allowing for skipped and extra steps |
+| `core/plan.ts` | Works out what stays the same, what changes, and what is copied from another page |
+| `extension/src/actor.ts`, `background.ts` | Carries out the plan, and pauses for a person |
 
-The extension opens the hosted report. To use the local one, change **Report address** in the extension.
-
-## Record a task
-
-1. Click the extension, name the task and start recording.
-2. Do the task. Begin every item from the same page.
-3. Press **Next item** (Alt+Shift+N) for each new one. Three to five is enough.
-4. Press **Finish** (Alt+Shift+F), then **Open report**.
-
-## Run the bot
-
-```bash
-npm install playwright && npx playwright install chromium
-node bot.mjs items.csv
-```
-
-Fill in `items.csv` and any fixed values at the top of `bot.mjs`. The recorder hides values, so it cannot fill these in for you. The bot stops at the first problem, saves a screenshot, and says whether that row may already have been saved.
+**Time and cost** in the extension opens a report with the time per step, repeated entry, monthly cost, and a Playwright script for running the task over a whole spreadsheet.
 
 ## Privacy
 
-Typed, pasted, copied and selected values are replaced with keyed hashes before anything is saved. The key never leaves the extension. Passwords, card fields and one-time codes are not even hashed.
+What it notices stays on the computer for up to 14 days. Typed, copied and picked text is replaced with keyed hashes before it is written to disk. Readable values are held in memory until Chrome closes, except fixed values in a task you have run, which are saved so you are not asked again. Passwords, card fields and private windows are never read.
 
-These are stored as they appear: field labels, button names, column headings, site addresses and page paths. Ids and query values are removed from paths, along with emails and long numbers in labels. Links to individual records, such as search results, are treated as values and masked. A name used as a button label or in a path, such as `/clients/jane-doe`, would still be kept. The length and type of each value are also kept. Check a file before sharing it, and get permission before recording someone.
+Page addresses, button names and field labels are kept as they appear, apart from record numbers and query values. See the [privacy page](https://workflow-recorder.vercel.app/privacy).
 
 ## Limits
 
-- Browser tasks only. Desktop apps are not recorded, though pasting from one is noticed.
-- Apps that draw their own grid, such as Google Sheets, show copy and paste but not individual cells.
-- "Copy" buttons that write to the clipboard directly are not seen as copies.
-- Drag and drop, hovering and closed shadow DOM are not recorded.
-- The bot follows the most common path and does not make decisions.
-- Steps that save are recognised by form type and button wording. Check the marked steps before using the bot.
+- Browser only. Desktop apps are not seen.
+- Apps that draw their own page, such as Google Sheets and Docs, are handed over to you.
+- Uploads, passwords, drag and drop, and sites that reject scripted clicks need you for that step.
+- It repeats steps. It does not make decisions.
+- Steps that save are recognised by form type and button wording, so check the list of steps before the first run.
+- A daily task runs only if Chrome is open at the time.
 
-## Tests
+## Develop
 
 ```bash
-npm test             # analysis, masking, cost, bot generation
-npm run test:e2e     # needs: npx playwright install chromium
-npm run test:youtube # the same loop on the real YouTube
+npm install
+npm run build:ext     # extension/dist, plus a zip for the Chrome Web Store
+npm run dev           # site and report at http://localhost:3210
+npm test              # noticing, planning, masking, cost
+npx playwright install chromium
+npm run test:e2e      # works normally on local test sites, then lets the extension take over
+npm run test:real     # the same on YouTube, Wikipedia, GitHub and Hacker News search
 ```
-
-The end-to-end test installs the built extension, records two tasks on local test sites, checks that no business value was stored, runs the generated bots on new rows, and compares what the sites saved.

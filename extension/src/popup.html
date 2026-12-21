@@ -1,33 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><title>Workflow Recorder</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Workflow Recorder</title>
+<link rel="stylesheet" href="ui.css">
 <style>
-  :root { color-scheme: light; --ink:#1d2320; --soft:#5d6761; --line:#d9ded9; --rec:#b5331b; --go:#17553f; }
-  * { box-sizing: border-box; }
-  body { width: 340px; margin: 0; padding: 16px; font: 14px/1.45 system-ui, sans-serif; color: var(--ink); background: #fff; }
-  h1 { font-size: 15px; margin: 0 0 12px; } h2 { font-size: 13px; margin: 18px 0 6px; color: var(--soft); font-weight: 600; }
-  p { margin: 0 0 12px; color: var(--soft); }
-  label { display: block; font-weight: 600; margin-bottom: 4px; }
-  input { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid #a9b2ab; border-radius: 6px; }
-  button { font: inherit; font-weight: 600; padding: 8px 12px; border-radius: 6px; border: 1px solid #a9b2ab; background: #fff; color: var(--ink); cursor: pointer; }
-  button:hover { background: #f2f5f2; } button:disabled { opacity: .5; cursor: default; }
-  button.main { width: 100%; margin-top: 10px; background: var(--go); border-color: var(--go); color: #fff; } button.main:hover { background: #0f4331; }
-  button.text { border: 0; padding: 4px 0; background: none; color: var(--soft); font-weight: 500; text-decoration: underline; } button.text.danger { color: var(--rec); }
-  :focus-visible { outline: 2px solid var(--go); outline-offset: 2px; }
-  .row { display: flex; gap: 8px; } .row > button { flex: 1; }
-  .clock { font: 600 34px/1.1 ui-monospace, monospace; font-variant-numeric: tabular-nums; margin: 4px 0 6px; }
-  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--rec); margin-right: 7px; }
-  li { list-style: none; border-top: 1px solid var(--line); padding: 10px 0; } ul { margin: 0; padding: 0; }
-  li strong { display: block; overflow-wrap: anywhere; } li .row { margin-top: 7px; } li .links { display: flex; gap: 14px; margin-top: 4px; }
-  li button { padding: 6px 8px; font-size: 13px; } li span { color: var(--soft); }
-  #error { color: var(--rec); margin: 10px 0 0; } #error:empty { display: none; }
-  details { border-top: 1px solid var(--line); padding-top: 10px; } summary { cursor: pointer; color: var(--soft); } details form { margin-top: 8px; }
+body{width:380px;min-height:300px}
+body.tab{width:auto;max-width:480px;margin:40px auto;border:1px solid var(--line);border-radius:22px;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+header label{display:flex;align-items:center;gap:9px;color:var(--soft);font-size:13px}
+.pad{padding:20px 18px}
+.empty{text-align:left}.empty svg{width:100%;height:112px;margin-bottom:14px;display:block}
+.empty h1{font-size:25px;line-height:1.12}.empty p{margin-top:8px}
+.task{padding:16px 18px;border-bottom:1px solid var(--line)}
+.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.task h2{font-size:18px;line-height:1.2;overflow-wrap:anywhere}.task h2 button{all:unset;cursor:pointer}.task h2 button:focus-visible{outline:2px solid var(--hot);outline-offset:2px;border-radius:4px}
+.meta{font-size:13px;margin-top:4px}.new{color:var(--hot-ink);font-weight:500}
+.more{margin-top:14px}
+ol{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;max-height:210px;overflow:auto}
+ol li{padding:9px 12px;border-bottom:1px solid var(--line);display:flex;gap:10px;font-size:13px}ol li:last-child{border:0}ol b{font-weight:400;color:#767676;min-width:14px;font-variant-numeric:tabular-nums}ol span{flex:1;overflow-wrap:anywhere}ol em{font-style:normal;color:var(--hot-ink)}
+.daily{display:flex;align-items:center;gap:10px;margin-top:14px}.daily label{flex:1}.daily input[type=time]{width:120px;padding:6px 9px}
+.links{display:flex;gap:16px;margin-top:10px}
+form{margin-top:14px;padding:14px;background:var(--wash);border-radius:14px}form label{display:block;font-weight:500;margin:0 0 5px}form .f{margin-bottom:12px}form p{font-size:13px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.live{padding:20px 18px;border-bottom:1px solid var(--line)}.live h1{font-size:21px;line-height:1.2}.live p{margin:7px 0 14px;overflow-wrap:anywhere}
+.bar{height:4px;border-radius:9px;background:#ececec;margin-bottom:14px;overflow:hidden}.bar i{display:block;height:100%;background:var(--hot);border-radius:9px}
+dl{margin:0 0 14px;border-top:1px solid var(--line)}dl div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0;text-align:right;overflow-wrap:anywhere}
+footer{padding:12px 18px;font-size:13px;color:var(--soft)}footer .row{justify-content:space-between;align-items:center}
+details summary{cursor:pointer}details[open] summary{margin-bottom:10px}.set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}.set span{overflow-wrap:anywhere}
+#error{color:#b3200b;padding:12px 18px 0}#error:empty{display:none}
 </style>
 </head>
 <body>
-  <main id="view"></main>
-  <p id="error" role="alert"></p>
-  <script src="popup.js"></script>
+<header><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.6-5.7"/><path d="M17.2 2.6v4h-4" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.4" fill="#ff5a1f" stroke="none"/></svg>Workflow Recorder</div><label><span id="state">On</span><input class="switch" id="on" type="checkbox" checked aria-label="Notice repeated tasks"></label></header>
+<p id="error" role="alert"></p>
+<main id="view"></main>
+<script src="popup.js"></script>
 </body>
 </html>

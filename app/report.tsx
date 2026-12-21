@@ -5,6 +5,7 @@ import { generateBot } from '../core/codegen';
 import { duration, money, toMarkdown } from '../core/report';
 import { DEFAULT_HOURLY, roi, type RoiInputs } from '../core/roi';
 import type { Bundle } from '../core/types';
+import { Logo } from './logo';
 
 function save(name: string, text: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -14,8 +15,8 @@ function save(name: string, text: string, type: string) {
 const host = (o: string) => o.replace(/^https?:\/\//, '');
 const list = (xs: number[]) => `${xs.length > 1 ? 'items' : 'item'} ${xs.join(', ')}`;
 const SOURCE = {
-  column: ['Changes each time', 'A column in your spreadsheet'], constant: ['Always the same', 'Fill in once, at the top of the bot'],
-  read: ['Copied from a page', 'The bot reads it for you'], secret: ['Private', 'A person types it'],
+  column: ['Changes each time', 'A column in your spreadsheet'], constant: ['Always the same', 'Fill in once, at the top of the script'],
+  read: ['Copied from a page', 'The script reads it for you'], secret: ['Private', 'A person types it'],
 } as const;
 
 function Num({ label, value, set, unit, max }: { label: string; value: number; set: (n: number) => void; unit?: string; max?: number }) {
@@ -48,10 +49,10 @@ export function Report({ bundle, sample, onClose }: { bundle: Bundle; sample: bo
   return (
     <main className="report">
       <header>
-        <p className="brand">Workflow Recorder</p>
+        <Logo />
         <div className="actions">
           <button onClick={() => save(`${file}-report.md`, toMarkdown(a, bot, i), 'text/markdown')}>Download report</button>
-          <button onClick={onClose}>Open another</button>
+          <button onClick={onClose}>Close</button>
         </div>
       </header>
       {sample && <p className="banner">This is a sample. An automated test recorded it on two made-up systems at robot speed, so the times are far shorter than a person’s.</p>}
@@ -62,11 +63,11 @@ export function Report({ bundle, sample, onClose }: { bundle: Bundle; sample: bo
         {a.transfers.length > 0 && <> The same information is entered again <strong>{a.transfers.length} {a.transfers.length === 1 ? 'time' : 'times'}</strong>.</>}
         {' '}Measured from {a.runCount} recorded {a.runCount === 1 ? 'item' : 'items'}{a.runCount > 1 && fastest !== slowest ? `, ranging from ${duration(fastest)} to ${duration(slowest)}` : ''}.
       </p>
-      {a.runCount < 3 && <p className="banner">Record at least three items before relying on these numbers. One or two can’t show what varies.</p>}
+      {a.runCount < 3 && <p className="banner">This is based on fewer than three times, so treat the numbers as rough.</p>}
 
       <section>
         <h2>How it’s done today</h2>
-        <p>Times are the middle value across recordings.{waiting > 0 ? ` Pauses over a minute are left out, about ${duration(waiting)} per item.` : ''} The bot will stop for a person wherever a step is marked.</p>
+        <p>Times are the middle value across recordings.{waiting > 0 ? ` Pauses over a minute are left out, about ${duration(waiting)} per item.` : ''} The script stops for a person wherever a step is marked.</p>
         <div className="scroll"><table className="steps">
           <thead><tr><th>Step</th><th>Where</th><th className="time">Time</th><th>Done in</th><th>Ask first</th></tr></thead>
           <tbody>{a.steps.map((m, k) => (
@@ -119,15 +120,15 @@ export function Report({ bundle, sample, onClose }: { bundle: Bundle; sample: bo
       </section>
 
       <section>
-        <h2>First draft of the bot</h2>
-        <p>A Playwright script that follows the steps above for every row in a spreadsheet. It shows what it entered and waits for a yes before each marked step.</p>
+        <h2>Run it on a whole spreadsheet</h2>
+        <p>The extension does this task one at a time. For a long list, developers can use this Playwright script. It follows the same steps for every row and waits for a yes before each marked step.</p>
         {bot.warnings.length > 0 && <ul className="warn">{bot.warnings.map((w) => <li key={w}>{w}</li>)}</ul>}
         {bot.params.length > 0 && <div className="scroll"><table>
-          <thead><tr><th>Value</th><th>In the recordings</th><th>Where the bot gets it</th></tr></thead>
+          <thead><tr><th>Value</th><th>In the recordings</th><th>Where the script gets it</th></tr></thead>
           <tbody>{bot.params.map((p, k) => <tr key={k}><td><code>{p.name}</code></td><td>{SOURCE[p.source][0]}</td><td>{SOURCE[p.source][1]}</td></tr>)}</tbody>
         </table></div>}
         <div className="actions">
-          <button className="primary" onClick={() => save('bot.mjs', bot.script, 'text/javascript')}>Download bot</button>
+          <button className="primary" onClick={() => save('bot.mjs', bot.script, 'text/javascript')}>Download script</button>
           <button onClick={() => save('items.csv', bot.csv, 'text/csv')}>Download spreadsheet template</button>
         </div>
         <details><summary>Read the script</summary><pre tabIndex={0}>{bot.script}</pre></details>

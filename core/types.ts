@@ -25,6 +25,8 @@ export interface Target {
   text?: MaskedValue;
   /** Identifies the table row when the same control appears in every row. */
   row?: { value: MaskedValue; column: string };
+  /** Place in a list of similar items, when the text itself is business data. 0 is the first. */
+  pos?: number;
   /** origin + path of the iframe, when the element is inside one. */
   frame?: string;
 }

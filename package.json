@@ -10,9 +10,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "npm run build && tsx e2e/run.ts",
-    "test:youtube": "npm run build:ext && tsx e2e/youtube.ts"
+    "test:real": "npm run build:ext && tsx e2e/real.ts"
   },
   "dependencies": {
+    "geist": "^1.10.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

@@ -1,5 +1,8 @@
 import { clean, maskUrl, scrub } from '../../core/mask';
 import type { EventKind, Locator } from '../../core/types';
+import { generic } from '../../core/steps';
+import { setupActor } from './actor';
+import { setupOverlay } from './overlay';
 import type { RawMessage, RawTarget } from './protocol';
 
 declare global { interface Window { __workflowRecorder?: boolean } }
@@ -10,9 +13,12 @@ function start() {
   // Unknown until the first answer; the background worker drops events when nothing is recording.
   let recording: boolean | undefined;
   const alive = () => !!chrome.runtime?.id;
-  const setFrom = (active: unknown) => { recording = !!active; };
-  chrome.storage.local.get('active').then((s) => setFrom(s.active)).catch(() => {});
-  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && c.active) setFrom(c.active.newValue); });
+  const update = async () => {
+    const s = await chrome.storage.local.get({ paused: false, ignored: [] as string[] });
+    recording = !s.paused && !(s.ignored as string[]).includes(location.hostname);
+  };
+  update().catch(() => {});
+  chrome.storage.onChanged.addListener((c, area) => { if (area === 'local' && (c.paused || c.ignored)) void update(); });
   chrome.runtime.onMessage.addListener((m, _s, reply) => { if (m?.type === 'flush') { commitAll(); reply(true); } });
 
   const send = (kind: EventKind, rest: Partial<RawMessage> = {}) => {
@@ -125,9 +131,12 @@ function start() {
     return h ? scrub(textOf(h)) : '';
   }
 
-  /** One of several links to different records, such as search results. Its text is data, not a fixed name. */
+  /** One of several links to different things, such as search results. Its text is data, not a fixed name. */
   function recordLink(el: Element): boolean {
-    if (!(el instanceof HTMLAnchorElement) || !/^https?:/.test(el.href) || el.closest('nav,header,footer,[role=navigation],[role=menu],[role=menubar],[role=tablist]')) return false;
+    if (!(el instanceof HTMLAnchorElement) || !/^https?:/.test(el.href) || el.closest('nav,header,footer,aside,[role=navigation],[role=menu],[role=menubar],[role=tablist]')) return false;
+    // Three or more links at the same kind of place, each going somewhere else, make a list.
+    const peers = similar(generic(cssPath(el))).filter((x): x is HTMLAnchorElement => x instanceof HTMLAnchorElement);
+    if (new Set(peers.map((x) => x.href)).size >= 3 && new Set(peers.map(textOf)).size >= 3) return true;
     const mine = maskUrl(el.href);
     if (!mine.masked) return false;
     return [...(el.getRootNode() as Document | ShadowRoot).querySelectorAll<HTMLAnchorElement>('a[href]')].some((x) => {
@@ -136,6 +145,10 @@ function start() {
       return m.masked && m.origin === mine.origin && m.path === mine.path;
     });
   }
+
+  const visible = (el: Element) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+  /** Everything visible at the same kind of place, such as each result in a list. */
+  const similar = (css: string) => { try { return [...document.querySelectorAll(css)].filter(visible); } catch { return []; } };
 
   function describe(el: Element, click = false): RawTarget {
     const role = roleOf(el);
@@ -159,6 +172,8 @@ function start() {
     if (isData) {
       const cell = ctx ? cellsOf(ctx.row).find((c) => c.contains(el)) : undefined;
       target.rawText = name;
+      const pos = similar(generic(cssPath(el))).indexOf(el);
+      if (pos >= 0) target.pos = pos;
       target.label = (cell && ctx && columnOf(cell, ctx.row)) || (role === 'option' ? 'list option' : role ?? 'item');
     } else {
       target.label = scrub(name).slice(0, 80) || scrub(placeholder) || (field ? clean(attr('name')).replace(/[_-]+/g, ' ') : '') || (role ?? el.tagName.toLowerCase());
@@ -185,6 +200,9 @@ function start() {
     }
     return target;
   }
+
+  setupActor({ roleOf, nameOf, labelText, textOf, cellsOf, visible, similar, ROWS });
+  if (window === window.top) setupOverlay();
 
   // ---------- fields ----------
   interface Pending { startedAt: number; lastAt: number; pasted?: string; edited: boolean }

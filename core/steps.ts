@@ -35,7 +35,7 @@ const HARMLESS = /\b(search|filter|sort|sign in|log in|login|log out|next page|p
 
 export const looksLikeCommit = (name: string) => COMMIT_WORDS.test(name) && !HARMLESS.test(name);
 
-const generic = (css: string) => css.replace(/:nth-of-type\(\d+\)/g, '');
+export const generic = (css: string) => css.replace(/:nth-of-type\(\d+\)/g, '');
 
 function targetKey(t?: Target): string {
   if (!t) return '';

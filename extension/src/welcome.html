@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>You’re set</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+main{max-width:880px;margin:0 auto;padding:36px 24px 80px}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.04;margin:80px 0 16px}
+main>p{font-size:18px;max-width:52ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:22px;margin:48px 0 32px}
+.grid div{padding:26px 24px 28px;border-right:1px solid var(--line)}.grid div:last-child{border:0}
+.grid h2{font-size:21px;margin-bottom:8px}
+.keep{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:20px 24px;background:var(--wash);border-radius:22px}.keep p{max-width:66ch}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.grid div{border-right:0;border-bottom:1px solid var(--line)}h1{margin-top:48px}.keep{align-items:flex-start}}
+</style>
+</head>
+<body>
+<main>
+<div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.6-5.7"/><path d="M17.2 2.6v4h-4" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.4" fill="#ff5a1f" stroke="none"/></svg>Workflow Recorder</div>
+<h1>You’re set. Close this tab.</h1>
+<p>Work the way you always do. When you repeat something three times, on any website, a card will offer to do it for you.</p>
+<div class="grid">
+<div><h2>It fills in the rest</h2><p>If something changes each time, like a name, it asks you for just that.</p></div>
+<div><h2>It asks before saving</h2><p>Anything that looks like sending, saving or paying waits for your yes.</p></div>
+<div><h2>It hands over</h2><p>If a page has changed, it stops and lets you do that step.</p></div>
+</div>
+<div class="keep"><p>To notice repeats, it keeps a list of the pages you visit and the buttons and fields you use, for 14 days, on this computer only. What you type is scrambled before it is saved. Passwords are never read. Private windows are ignored.</p>
+<label><input class="switch" id="on" type="checkbox" checked aria-label="Notice repeated tasks"></label></div>
+</main>
+<script src="welcome.js"></script>
+</body>
+</html>
