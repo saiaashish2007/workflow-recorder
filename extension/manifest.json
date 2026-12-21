@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Workflow Recorder",
+  "version": "0.1.0",
+  "description": "Records how a repetitive browser task is done, times it, and hides what you type.",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "tabs", "scripting", "webNavigation"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Workflow Recorder", "default_icon": { "16": "icon16.png", "32": "icon32.png" } },
+  "icons": { "48": "icon48.png", "128": "icon128.png" },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["content.js"], "all_frames": true, "match_about_blank": true, "run_at": "document_start" }
+  ],
+  "commands": {
+    "next-item": { "suggested_key": { "default": "Alt+Shift+N" }, "description": "Finish this item and start the next" },
+    "finish": { "suggested_key": { "default": "Alt+Shift+F" }, "description": "Finish this item and stop" }
+  }
+}

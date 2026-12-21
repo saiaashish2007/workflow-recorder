@@ -1,0 +1,1312 @@
+{
+  "format": "workflow-recorder",
+  "version": 1,
+  "name": "Enter orders as invoices",
+  "exportedAt": 1797888308566,
+  "runs": [
+    {
+      "id": "4679d100-d2f5-446c-abe5-87c03415bd5a",
+      "startedAt": 1797888298936,
+      "endedAt": 1797888302001,
+      "events": [
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders",
+          "t": 1797888299004,
+          "tab": "tab1",
+          "transition": "direct"
+        },
+        {
+          "kind": "click",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders",
+          "t": 1797888299385,
+          "tab": "tab1",
+          "target": {
+            "label": "Order",
+            "locators": [
+              {
+                "by": "css",
+                "value": "body > table > tbody > tr:nth-of-type(1) > td:nth-of-type(1) > a"
+              }
+            ],
+            "role": "link",
+            "tag": "a",
+            "text": {
+              "fp": "8ab94ac4a8c2c633c821",
+              "kind": "text",
+              "len": 7,
+              "loose": "c89b94104feaf208a045"
+            }
+          }
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888299403,
+          "tab": "tab1",
+          "transition": "link",
+          "urlValue": {
+            "fp": "684cdb942ed6b25b221b",
+            "kind": "text",
+            "len": 37,
+            "loose": "06021c14e0ecf54fd745"
+          }
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888299424,
+          "tab": "tab2",
+          "transition": "direct"
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888299439,
+          "tab": "tab1"
+        },
+        {
+          "kind": "copy",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888299671,
+          "tab": "tab1",
+          "target": {
+            "label": "Customer",
+            "locators": [
+              {
+                "by": "css",
+                "value": "#customer"
+              }
+            ],
+            "tag": "td"
+          },
+          "value": {
+            "fp": "2cb2addb414ed5daa188",
+            "kind": "text",
+            "len": 15,
+            "loose": "f8438c6ee76d188d5d2b"
+          },
+          "wholeElement": true
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888299677,
+          "tab": "tab2"
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888300030,
+          "tab": "tab1"
+        },
+        {
+          "kind": "copy",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888300403,
+          "tab": "tab1",
+          "target": {
+            "label": "Email",
+            "locators": [
+              {
+                "by": "css",
+                "value": "#email"
+              }
+            ],
+            "tag": "td"
+          },
+          "value": {
+            "fp": "0578b49a22953f5364a8",
+            "kind": "email",
+            "len": 22,
+            "loose": "503cf95a56b4ebd2b52c"
+          },
+          "wholeElement": true
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888300413,
+          "tab": "tab2"
+        },
+        {
+          "kind": "fill",
+          "origin": "http://127.0.0.1:62551",
+          "pasted": {
+            "fp": "2cb2addb414ed5daa188",
+            "kind": "text",
+            "len": 15,
+            "loose": "f8438c6ee76d188d5d2b"
+          },
+          "path": "/invoices/new",
+          "startedAt": 1797888300023,
+          "t": 1797888300024,
+          "tab": "tab2",
+          "target": {
+            "label": "Customer",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Customer",
+                "role": "textbox"
+              },
+              {
+                "by": "label",
+                "value": "Customer"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"customer\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(1) > input"
+              }
+            ],
+            "role": "textbox",
+            "tag": "input"
+          },
+          "value": {
+            "fp": "2cb2addb414ed5daa188",
+            "kind": "text",
+            "len": 15,
+            "loose": "f8438c6ee76d188d5d2b"
+          }
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888300748,
+          "tab": "tab1"
+        },
+        {
+          "kind": "copy",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888301052,
+          "tab": "tab1",
+          "target": {
+            "label": "Total",
+            "locators": [
+              {
+                "by": "css",
+                "value": "#total"
+              }
+            ],
+            "tag": "td"
+          },
+          "value": {
+            "fp": "7934e66c5c6218d2ce27",
+            "kind": "number",
+            "len": 8,
+            "loose": "06af4d5fb2b8d2c5fea2"
+          },
+          "wholeElement": true
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888301059,
+          "tab": "tab2"
+        },
+        {
+          "kind": "fill",
+          "origin": "http://127.0.0.1:62551",
+          "pasted": {
+            "fp": "0578b49a22953f5364a8",
+            "kind": "email",
+            "len": 22,
+            "loose": "503cf95a56b4ebd2b52c"
+          },
+          "path": "/invoices/new",
+          "startedAt": 1797888300740,
+          "t": 1797888300741,
+          "tab": "tab2",
+          "target": {
+            "label": "Billing email",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Billing email",
+                "role": "textbox"
+              },
+              {
+                "by": "label",
+                "value": "Billing email"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"email\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(2) > input"
+              }
+            ],
+            "role": "textbox",
+            "tag": "input"
+          },
+          "value": {
+            "fp": "0578b49a22953f5364a8",
+            "kind": "email",
+            "len": 22,
+            "loose": "503cf95a56b4ebd2b52c"
+          }
+        },
+        {
+          "kind": "fill",
+          "origin": "http://127.0.0.1:62551",
+          "pasted": {
+            "fp": "7934e66c5c6218d2ce27",
+            "kind": "number",
+            "len": 8,
+            "loose": "06af4d5fb2b8d2c5fea2"
+          },
+          "path": "/invoices/new",
+          "startedAt": 1797888301404,
+          "t": 1797888301405,
+          "tab": "tab2",
+          "target": {
+            "label": "Amount",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Amount",
+                "role": "textbox"
+              },
+              {
+                "by": "label",
+                "value": "Amount"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"amount\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(3) > input"
+              }
+            ],
+            "role": "textbox",
+            "tag": "input"
+          },
+          "value": {
+            "fp": "7934e66c5c6218d2ce27",
+            "kind": "number",
+            "len": 8,
+            "loose": "06af4d5fb2b8d2c5fea2"
+          }
+        },
+        {
+          "kind": "fill",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "startedAt": 1797888301411,
+          "t": 1797888301576,
+          "tab": "tab2",
+          "target": {
+            "label": "Order reference",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Order reference",
+                "role": "textbox"
+              },
+              {
+                "by": "label",
+                "value": "Order reference"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"reference\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(4) > input"
+              }
+            ],
+            "role": "textbox",
+            "tag": "input"
+          },
+          "value": {
+            "fp": "8ab94ac4a8c2c633c821",
+            "kind": "text",
+            "len": 7,
+            "loose": "c89b94104feaf208a045"
+          }
+        },
+        {
+          "kind": "select",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888301614,
+          "tab": "tab2",
+          "target": {
+            "label": "Terms",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Terms",
+                "role": "combobox"
+              },
+              {
+                "by": "label",
+                "value": "Terms"
+              },
+              {
+                "by": "css",
+                "value": "select[name=\"terms\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(5) > select"
+              }
+            ],
+            "role": "combobox",
+            "tag": "select"
+          },
+          "value": {
+            "fp": "604598593079e9811b49",
+            "kind": "text",
+            "len": 6,
+            "loose": "7b9df47524eccf2ccc77"
+          }
+        },
+        {
+          "kind": "click",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888301900,
+          "tab": "tab2",
+          "target": {
+            "label": "Save invoice",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Save invoice",
+                "role": "button"
+              },
+              {
+                "by": "css",
+                "value": "body > form > button"
+              }
+            ],
+            "role": "button",
+            "tag": "button"
+          }
+        },
+        {
+          "kind": "submit",
+          "method": "post",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "search": false,
+          "t": 1797888301901,
+          "tab": "tab2"
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/:id/saved",
+          "t": 1797888301935,
+          "tab": "tab2",
+          "transition": "link",
+          "urlValue": {
+            "fp": "e14fc2512b3a26cb0abd",
+            "kind": "text",
+            "len": 42,
+            "loose": "53fd39309c80e2a26e6e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d2e53272-e860-4c44-91ef-a0d9dd5edbb7",
+      "startedAt": 1797888302002,
+      "endedAt": 1797888304817,
+      "events": [
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/:id/saved",
+          "t": 1797888302002,
+          "tab": "tab1",
+          "transition": "start",
+          "urlValue": {
+            "fp": "e14fc2512b3a26cb0abd",
+            "kind": "text",
+            "len": 42,
+            "loose": "53fd39309c80e2a26e6e"
+          }
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888302711,
+          "tab": "tab2",
+          "transition": "start",
+          "urlValue": {
+            "fp": "684cdb942ed6b25b221b",
+            "kind": "text",
+            "len": 37,
+            "loose": "06021c14e0ecf54fd745"
+          }
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders",
+          "t": 1797888302761,
+          "tab": "tab2",
+          "transition": "direct"
+        },
+        {
+          "kind": "click",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders",
+          "t": 1797888303068,
+          "tab": "tab2",
+          "target": {
+            "label": "Order",
+            "locators": [
+              {
+                "by": "css",
+                "value": "body > table > tbody > tr:nth-of-type(2) > td:nth-of-type(1) > a"
+              }
+            ],
+            "role": "link",
+            "tag": "a",
+            "text": {
+              "fp": "2e159ad5c6d44f9f2669",
+              "kind": "text",
+              "len": 7,
+              "loose": "b2a5338abae4bdd9cd07"
+            }
+          }
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888303091,
+          "tab": "tab2",
+          "transition": "link",
+          "urlValue": {
+            "fp": "f62ef2a2bbcdcb5878e8",
+            "kind": "text",
+            "len": 37,
+            "loose": "595b27b6989e39d929f7"
+          }
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/:id/saved",
+          "t": 1797888303102,
+          "tab": "tab1"
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888303112,
+          "tab": "tab1",
+          "transition": "direct"
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888303118,
+          "tab": "tab2"
+        },
+        {
+          "kind": "copy",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888303302,
+          "tab": "tab2",
+          "target": {
+            "label": "Customer",
+            "locators": [
+              {
+                "by": "css",
+                "value": "#customer"
+              }
+            ],
+            "tag": "td"
+          },
+          "value": {
+            "fp": "691b8944c8f3bc8d12d9",
+            "kind": "text",
+            "len": 22,
+            "loose": "2e3ead6cc656274788b5"
+          },
+          "wholeElement": true
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888303308,
+          "tab": "tab1"
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888303746,
+          "tab": "tab2"
+        },
+        {
+          "kind": "copy",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888304067,
+          "tab": "tab2",
+          "target": {
+            "label": "Total",
+            "locators": [
+              {
+                "by": "css",
+                "value": "#total"
+              }
+            ],
+            "tag": "td"
+          },
+          "value": {
+            "fp": "d1b20fdbefdf4d8bc9db",
+            "kind": "number",
+            "len": 6,
+            "loose": "4abe1f701087461d4376"
+          },
+          "wholeElement": true
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888304077,
+          "tab": "tab1"
+        },
+        {
+          "kind": "fill",
+          "origin": "http://127.0.0.1:62551",
+          "pasted": {
+            "fp": "691b8944c8f3bc8d12d9",
+            "kind": "text",
+            "len": 22,
+            "loose": "2e3ead6cc656274788b5"
+          },
+          "path": "/invoices/new",
+          "startedAt": 1797888303730,
+          "t": 1797888303731,
+          "tab": "tab1",
+          "target": {
+            "label": "Customer",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Customer",
+                "role": "textbox"
+              },
+              {
+                "by": "label",
+                "value": "Customer"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"customer\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(1) > input"
+              }
+            ],
+            "role": "textbox",
+            "tag": "input"
+          },
+          "value": {
+            "fp": "691b8944c8f3bc8d12d9",
+            "kind": "text",
+            "len": 22,
+            "loose": "2e3ead6cc656274788b5"
+          }
+        },
+        {
+          "kind": "fill",
+          "origin": "http://127.0.0.1:62551",
+          "pasted": {
+            "fp": "d1b20fdbefdf4d8bc9db",
+            "kind": "number",
+            "len": 6,
+            "loose": "4abe1f701087461d4376"
+          },
+          "path": "/invoices/new",
+          "startedAt": 1797888304228,
+          "t": 1797888304229,
+          "tab": "tab1",
+          "target": {
+            "label": "Amount",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Amount",
+                "role": "textbox"
+              },
+              {
+                "by": "label",
+                "value": "Amount"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"amount\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(3) > input"
+              }
+            ],
+            "role": "textbox",
+            "tag": "input"
+          },
+          "value": {
+            "fp": "d1b20fdbefdf4d8bc9db",
+            "kind": "number",
+            "len": 6,
+            "loose": "4abe1f701087461d4376"
+          }
+        },
+        {
+          "kind": "fill",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "startedAt": 1797888304240,
+          "t": 1797888304404,
+          "tab": "tab1",
+          "target": {
+            "label": "Order reference",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Order reference",
+                "role": "textbox"
+              },
+              {
+                "by": "label",
+                "value": "Order reference"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"reference\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(4) > input"
+              }
+            ],
+            "role": "textbox",
+            "tag": "input"
+          },
+          "value": {
+            "fp": "2e159ad5c6d44f9f2669",
+            "kind": "text",
+            "len": 7,
+            "loose": "b2a5338abae4bdd9cd07"
+          }
+        },
+        {
+          "kind": "select",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888304440,
+          "tab": "tab1",
+          "target": {
+            "label": "Terms",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Terms",
+                "role": "combobox"
+              },
+              {
+                "by": "label",
+                "value": "Terms"
+              },
+              {
+                "by": "css",
+                "value": "select[name=\"terms\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(5) > select"
+              }
+            ],
+            "role": "combobox",
+            "tag": "select"
+          },
+          "value": {
+            "fp": "604598593079e9811b49",
+            "kind": "text",
+            "len": 6,
+            "loose": "7b9df47524eccf2ccc77"
+          }
+        },
+        {
+          "kind": "click",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888304717,
+          "tab": "tab1",
+          "target": {
+            "label": "Save invoice",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Save invoice",
+                "role": "button"
+              },
+              {
+                "by": "css",
+                "value": "body > form > button"
+              }
+            ],
+            "role": "button",
+            "tag": "button"
+          }
+        },
+        {
+          "kind": "submit",
+          "method": "post",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "search": false,
+          "t": 1797888304718,
+          "tab": "tab1"
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/:id/saved",
+          "t": 1797888304752,
+          "tab": "tab1",
+          "transition": "link",
+          "urlValue": {
+            "fp": "927768b929591dd34c5f",
+            "kind": "text",
+            "len": 42,
+            "loose": "68a20aab4537a309811d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b37bd248-c463-4282-a023-291bd506a1ff",
+      "startedAt": 1797888304818,
+      "endedAt": 1797888307801,
+      "events": [
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/:id/saved",
+          "t": 1797888304818,
+          "tab": "tab1",
+          "transition": "start",
+          "urlValue": {
+            "fp": "927768b929591dd34c5f",
+            "kind": "text",
+            "len": 42,
+            "loose": "68a20aab4537a309811d"
+          }
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888305527,
+          "tab": "tab2",
+          "transition": "start",
+          "urlValue": {
+            "fp": "f62ef2a2bbcdcb5878e8",
+            "kind": "text",
+            "len": 37,
+            "loose": "595b27b6989e39d929f7"
+          }
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders",
+          "t": 1797888305547,
+          "tab": "tab2",
+          "transition": "direct"
+        },
+        {
+          "kind": "click",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders",
+          "t": 1797888305802,
+          "tab": "tab2",
+          "target": {
+            "label": "Order",
+            "locators": [
+              {
+                "by": "css",
+                "value": "body > table > tbody > tr:nth-of-type(3) > td:nth-of-type(1) > a"
+              }
+            ],
+            "role": "link",
+            "tag": "a",
+            "text": {
+              "fp": "9c2cf326ce4ba002b3a1",
+              "kind": "text",
+              "len": 7,
+              "loose": "3947038e8f77246266a5"
+            }
+          }
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888305820,
+          "tab": "tab2",
+          "transition": "link",
+          "urlValue": {
+            "fp": "07de47ed6623de5a795e",
+            "kind": "text",
+            "len": 37,
+            "loose": "f662c6863b777b8e27bc"
+          }
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/:id/saved",
+          "t": 1797888305829,
+          "tab": "tab1"
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888305848,
+          "tab": "tab1",
+          "transition": "direct"
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888305857,
+          "tab": "tab2"
+        },
+        {
+          "kind": "copy",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888306034,
+          "tab": "tab2",
+          "target": {
+            "label": "Customer",
+            "locators": [
+              {
+                "by": "css",
+                "value": "#customer"
+              }
+            ],
+            "tag": "td"
+          },
+          "value": {
+            "fp": "e53f2444924fe1bc76f1",
+            "kind": "text",
+            "len": 16,
+            "loose": "26b24ffa567eca6e87a0"
+          },
+          "wholeElement": true
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888306039,
+          "tab": "tab1"
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888306266,
+          "tab": "tab2"
+        },
+        {
+          "kind": "copy",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888306452,
+          "tab": "tab2",
+          "target": {
+            "label": "Email",
+            "locators": [
+              {
+                "by": "css",
+                "value": "#email"
+              }
+            ],
+            "tag": "td"
+          },
+          "value": {
+            "fp": "4c71a4b1e941cdc6511b",
+            "kind": "email",
+            "len": 13,
+            "loose": "19471b47956d8c0f6357"
+          },
+          "wholeElement": true
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888306462,
+          "tab": "tab1"
+        },
+        {
+          "kind": "fill",
+          "origin": "http://127.0.0.1:62551",
+          "pasted": {
+            "fp": "e53f2444924fe1bc76f1",
+            "kind": "text",
+            "len": 16,
+            "loose": "26b24ffa567eca6e87a0"
+          },
+          "path": "/invoices/new",
+          "startedAt": 1797888306259,
+          "t": 1797888306260,
+          "tab": "tab1",
+          "target": {
+            "label": "Customer",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Customer",
+                "role": "textbox"
+              },
+              {
+                "by": "label",
+                "value": "Customer"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"customer\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(1) > input"
+              }
+            ],
+            "role": "textbox",
+            "tag": "input"
+          },
+          "value": {
+            "fp": "e53f2444924fe1bc76f1",
+            "kind": "text",
+            "len": 16,
+            "loose": "26b24ffa567eca6e87a0"
+          }
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888306673,
+          "tab": "tab2"
+        },
+        {
+          "kind": "copy",
+          "origin": "http://127.0.0.1:62550",
+          "path": "/orders/:id",
+          "t": 1797888306901,
+          "tab": "tab2",
+          "target": {
+            "label": "Total",
+            "locators": [
+              {
+                "by": "css",
+                "value": "#total"
+              }
+            ],
+            "tag": "td"
+          },
+          "value": {
+            "fp": "cc04acc1678f9285e898",
+            "kind": "number",
+            "len": 5,
+            "loose": "2dbac330ce373f352bb3"
+          },
+          "wholeElement": true
+        },
+        {
+          "kind": "switch",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888306909,
+          "tab": "tab1"
+        },
+        {
+          "kind": "fill",
+          "origin": "http://127.0.0.1:62551",
+          "pasted": {
+            "fp": "4c71a4b1e941cdc6511b",
+            "kind": "email",
+            "len": 13,
+            "loose": "19471b47956d8c0f6357"
+          },
+          "path": "/invoices/new",
+          "startedAt": 1797888306662,
+          "t": 1797888306663,
+          "tab": "tab1",
+          "target": {
+            "label": "Billing email",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Billing email",
+                "role": "textbox"
+              },
+              {
+                "by": "label",
+                "value": "Billing email"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"email\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(2) > input"
+              }
+            ],
+            "role": "textbox",
+            "tag": "input"
+          },
+          "value": {
+            "fp": "4c71a4b1e941cdc6511b",
+            "kind": "email",
+            "len": 13,
+            "loose": "19471b47956d8c0f6357"
+          }
+        },
+        {
+          "kind": "fill",
+          "origin": "http://127.0.0.1:62551",
+          "pasted": {
+            "fp": "cc04acc1678f9285e898",
+            "kind": "number",
+            "len": 5,
+            "loose": "2dbac330ce373f352bb3"
+          },
+          "path": "/invoices/new",
+          "startedAt": 1797888307277,
+          "t": 1797888307278,
+          "tab": "tab1",
+          "target": {
+            "label": "Amount",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Amount",
+                "role": "textbox"
+              },
+              {
+                "by": "label",
+                "value": "Amount"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"amount\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(3) > input"
+              }
+            ],
+            "role": "textbox",
+            "tag": "input"
+          },
+          "value": {
+            "fp": "cc04acc1678f9285e898",
+            "kind": "number",
+            "len": 5,
+            "loose": "2dbac330ce373f352bb3"
+          }
+        },
+        {
+          "kind": "fill",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "startedAt": 1797888307289,
+          "t": 1797888307453,
+          "tab": "tab1",
+          "target": {
+            "label": "Order reference",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Order reference",
+                "role": "textbox"
+              },
+              {
+                "by": "label",
+                "value": "Order reference"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"reference\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(4) > input"
+              }
+            ],
+            "role": "textbox",
+            "tag": "input"
+          },
+          "value": {
+            "fp": "9c2cf326ce4ba002b3a1",
+            "kind": "text",
+            "len": 7,
+            "loose": "3947038e8f77246266a5"
+          }
+        },
+        {
+          "kind": "select",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888307488,
+          "tab": "tab1",
+          "target": {
+            "label": "Terms",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Terms",
+                "role": "combobox"
+              },
+              {
+                "by": "label",
+                "value": "Terms"
+              },
+              {
+                "by": "css",
+                "value": "select[name=\"terms\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(5) > select"
+              }
+            ],
+            "role": "combobox",
+            "tag": "select"
+          },
+          "value": {
+            "fp": "604598593079e9811b49",
+            "kind": "text",
+            "len": 6,
+            "loose": "7b9df47524eccf2ccc77"
+          }
+        },
+        {
+          "checked": true,
+          "kind": "check",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888307533,
+          "tab": "tab1",
+          "target": {
+            "label": "Email the customer",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Email the customer",
+                "role": "checkbox"
+              },
+              {
+                "by": "label",
+                "value": "Email the customer"
+              },
+              {
+                "by": "css",
+                "value": "input[name=\"notify\"]"
+              },
+              {
+                "by": "css",
+                "value": "body > form > label:nth-of-type(6) > input"
+              }
+            ],
+            "role": "checkbox",
+            "tag": "input"
+          }
+        },
+        {
+          "kind": "click",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "t": 1797888307699,
+          "tab": "tab1",
+          "target": {
+            "label": "Save invoice",
+            "locators": [
+              {
+                "by": "role",
+                "name": "Save invoice",
+                "role": "button"
+              },
+              {
+                "by": "css",
+                "value": "body > form > button"
+              }
+            ],
+            "role": "button",
+            "tag": "button"
+          }
+        },
+        {
+          "kind": "submit",
+          "method": "post",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/new",
+          "search": false,
+          "t": 1797888307700,
+          "tab": "tab1"
+        },
+        {
+          "kind": "navigate",
+          "origin": "http://127.0.0.1:62551",
+          "path": "/invoices/:id/saved",
+          "t": 1797888307733,
+          "tab": "tab1",
+          "transition": "link",
+          "urlValue": {
+            "fp": "9ffa4713701ba1ba6c76",
+            "kind": "text",
+            "len": 42,
+            "loose": "6e9e03a98a76d65d061e"
+          }
+        }
+      ]
+    }
+  ]
+}

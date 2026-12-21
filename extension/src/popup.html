@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>Workflow Recorder</title>
+<style>
+  :root { color-scheme: light; --ink:#1d2320; --soft:#5d6761; --line:#d9ded9; --rec:#b5331b; --go:#17553f; }
+  * { box-sizing: border-box; }
+  body { width: 340px; margin: 0; padding: 16px; font: 14px/1.45 system-ui, sans-serif; color: var(--ink); background: #fff; }
+  h1 { font-size: 15px; margin: 0 0 12px; } h2 { font-size: 13px; margin: 18px 0 6px; color: var(--soft); font-weight: 600; }
+  p { margin: 0 0 12px; color: var(--soft); }
+  label { display: block; font-weight: 600; margin-bottom: 4px; }
+  input { width: 100%; padding: 8px 10px; font: inherit; border: 1px solid #a9b2ab; border-radius: 6px; }
+  button { font: inherit; font-weight: 600; padding: 8px 12px; border-radius: 6px; border: 1px solid #a9b2ab; background: #fff; color: var(--ink); cursor: pointer; }
+  button:hover { background: #f2f5f2; } button:disabled { opacity: .5; cursor: default; }
+  button.main { width: 100%; margin-top: 10px; background: var(--go); border-color: var(--go); color: #fff; } button.main:hover { background: #0f4331; }
+  button.text { border: 0; padding: 4px 0; background: none; color: var(--soft); font-weight: 500; text-decoration: underline; } button.text.danger { color: var(--rec); }
+  :focus-visible { outline: 2px solid var(--go); outline-offset: 2px; }
+  .row { display: flex; gap: 8px; } .row > button { flex: 1; }
+  .clock { font: 600 34px/1.1 ui-monospace, monospace; font-variant-numeric: tabular-nums; margin: 4px 0 6px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--rec); margin-right: 7px; }
+  li { list-style: none; border-top: 1px solid var(--line); padding: 10px 0; } ul { margin: 0; padding: 0; }
+  li strong { display: block; overflow-wrap: anywhere; } li .row { margin-top: 7px; } li .links { display: flex; gap: 14px; margin-top: 4px; }
+  li button { padding: 6px 8px; font-size: 13px; } li span { color: var(--soft); }
+  #error { color: var(--rec); margin: 10px 0 0; } #error:empty { display: none; }
+  details { border-top: 1px solid var(--line); padding-top: 10px; } summary { cursor: pointer; color: var(--soft); } details form { margin-top: 8px; }
+</style>
+</head>
+<body>
+  <main id="view"></main>
+  <p id="error" role="alert"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+extension/dist/
+e2e/output/
+replay-profile/
+next-env.d.ts
+*.tsbuildinfo
+.vercel
+.env*
+public/workflow-recorder-extension.zip
