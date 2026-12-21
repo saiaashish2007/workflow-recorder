@@ -38,12 +38,12 @@ function png(size) {
 }
 for (const s of [16, 32, 48, 128]) await writeFile(`${out}/icon${s}.png`, png(s));
 
-// The same files as zips: one in a folder for the website, one flat for the Chrome Web Store.
-async function zip(to, folder) {
+// The same files as zips, for the website and the Chrome Web Store. manifest.json has to be at the top level for Chrome to accept a zip.
+async function zip(to) {
 const locals = [], central = [];
 let offset = 0;
 for (const f of (await readdir(out)).sort()) {
-  const data = await readFile(`${out}/${f}`), packed = deflateRawSync(data), name = Buffer.from(`${folder}${f}`);
+  const data = await readFile(`${out}/${f}`), packed = deflateRawSync(data), name = Buffer.from(f);
   const info = Buffer.alloc(26);
   info.writeUInt16LE(20, 0); info.writeUInt16LE(8, 4); info.writeUInt16LE(0x21, 8); // fixed date, 1 Jan 1980
   info.writeUInt32LE(crc32(data), 10); info.writeUInt32LE(packed.length, 14); info.writeUInt32LE(data.length, 18); info.writeUInt16LE(name.length, 22);
@@ -56,6 +56,6 @@ const dir = Buffer.concat(central), tail = Buffer.alloc(22);
 tail.writeUInt32LE(0x06054b50, 0); tail.writeUInt16LE(locals.length, 8); tail.writeUInt16LE(locals.length, 10); tail.writeUInt32LE(dir.length, 12); tail.writeUInt32LE(offset, 16);
 await writeFile(to, Buffer.concat([...locals, dir, tail]));
 }
-await zip('public/workflow-recorder-extension.zip', 'workflow-recorder-extension/');
-await zip('extension/chrome-web-store.zip', '');
+await zip('public/workflow-recorder-extension.zip');
+await zip('extension/chrome-web-store.zip');
 console.log(`Extension built in ${out}`);

@@ -14,7 +14,7 @@ There is no AI model, account or database. Everything runs in the browser.
 
 1. Download it from [the site](https://workflow-recorder.vercel.app) and open the zip so it becomes a folder.
 2. Go to `chrome://extensions` and turn on Developer mode.
-3. Drag the folder onto that page.
+3. Click **Load unpacked** and choose that folder, not the zip.
 
 ## How it works
 

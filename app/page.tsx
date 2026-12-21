@@ -94,9 +94,9 @@ export default function Page() {
         <section id="add" className="add">
           <div><h2 className="big">Add it to Chrome</h2>{!STORE && <p className="sub">It isn’t in the Chrome Web Store yet, so Chrome needs two extra clicks.</p>}<a className="pill big" {...(STORE ? { href: STORE } : { href: ZIP, download: true })}>{STORE ? 'Add to Chrome' : 'Download'}</a></div>
           {!STORE && <ol>
-            <li>Open the download so it becomes a folder.</li>
+            <li>Double-click the download. A <b>folder</b> with the same name appears next to it.</li>
             <li>Go to <code>chrome://extensions</code> and turn on <b>Developer mode</b>.</li>
-            <li>Drag the folder onto that page. That’s it.</li>
+            <li>Click <b>Load unpacked</b> and choose that folder, not the zip. That’s it.</li>
           </ol>}
         </section>
       </main>
